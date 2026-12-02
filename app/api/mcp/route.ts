@@ -6,6 +6,7 @@ import { pageMarkdown } from '@/lib/agents';
 import { absoluteUrl, siteUrl } from '@/lib/site';
 import { searchServer } from '@/lib/search';
 import { compareVersions, versionProvenance } from '@/lib/catalog';
+import { registerExpressions } from '@/lib/expression-reference';
 
 export const runtime = 'nodejs';
 const scope = { product: z.string().max(80).optional(), version: z.string().max(40).optional() };
@@ -40,6 +41,7 @@ const handler = createMcpHandler(() => {
     const markdown = await pageMarkdown(page);
     return result({ url: absoluteUrl(page.url), product: page.data.product, version: page.data.version, nextOffset: offset + limit < markdown.length ? offset + limit : null, markdown: markdown.slice(offset, offset + limit) });
   });
+  if (catalog.channel === 'staging') registerExpressions(server);
   return server;
 });
 export const GET = (request: Request) => handler.fetch(request);

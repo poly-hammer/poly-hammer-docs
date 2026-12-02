@@ -19,5 +19,6 @@ content/synced/
 content/published/
 public/docs-assets/
 .docs-build/
+.agent-reference/
 docs.local.json
 next-env.d.ts

@@ -178,6 +178,16 @@ jobs:
         with:
           name: docs-input-${{ inputs.channel }}
           path: .docs-build
+      - name: Verify access protection for the staging MCP archive
+        if: inputs.channel == 'staging'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: python scripts/install_expression_reference.py check-protection
+      - name: Install the private reference in the staging MCP function
+        if: inputs.channel == 'staging'
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: python scripts/install_expression_reference.py install
       - name: Stage the production-target build without assigning domains
         id: deploy
         env:
@@ -187,6 +197,7 @@ jobs:
           echo "url=$url" >> "$GITHUB_OUTPUT"
       - name: Test HTML, agent interfaces, version isolation, and metadata
         env:
+          DOCS_CHECK_PRIVATE_EXPRESSIONS: ${{ inputs.channel == 'staging' }}
           DOCS_TEST_URL: ${{ steps.deploy.outputs.url }}
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: node scripts/smoke.mjs
@@ -197,6 +208,7 @@ jobs:
         run: python scripts/promote_vercel.py
       - name: Verify the published channel hostname
         env:
+          DOCS_CHECK_PRIVATE_EXPRESSIONS: ${{ inputs.channel == 'staging' }}
           DOCS_TEST_URL: ${{ env.DOCS_VERIFY_URL || env.DOCS_SITE_URL }}
           DOCS_WAIT_FOR_READY: 'true'
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}

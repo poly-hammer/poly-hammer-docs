@@ -120,7 +120,36 @@ if (process.env.DOCS_SITE_URL) assert(index.includes(new URL(process.env.DOCS_SI
 if (visible('/agents')) assert.match(await (await get('/agents.md')).text(), /Streamable HTTP/);
 assert((await (await get('/api/search?query=Poly%20Hammer')).json()).length > 0);
 const tools = await rpc('tools/list', {});
-assert.deepEqual(tools.tools.map(tool => tool.name).sort(), ['list_docs', 'list_versions', 'read_doc', 'search_docs']);
+const expressionTools = ['read_expression', 'search_expressions'];
+const expectedTools = ['list_docs', 'list_versions', 'read_doc', 'search_docs'];
+if (versions.channel === 'staging') expectedTools.push(...expressionTools);
+assert.deepEqual(tools.tools.map(tool => tool.name).sort(), expectedTools.sort());
+if (process.env.DOCS_CHECK_PRIVATE_EXPRESSIONS === 'true') {
+  assert.equal(versions.channel, 'staging');
+  const anonymous = await fetch(new URL('/api/versions', base), { redirect: 'manual' });
+  assert([401, 403].includes(anonymous.status) ||
+    ([302, 307].includes(anonymous.status) && new URL(anonymous.headers.get('location'), base).hostname === 'vercel.com'),
+    'Private staging must require authentication');
+  const call = (name, args) => rpc('tools/call', { name, arguments: args });
+  const search = await call('search_expressions', { query:'left lip seal', limit:3 });
+  assert(!search.isError && search.content.length === 1);
+  const hits = JSON.parse(search.content[0].text);
+  assert(hits.results.some(row => row.curve === 'mouthLipsTogetherUL'));
+  const read = await call('read_expression', { curve:'mouthLipsTogetherUL' });
+  assert(!read.isError && read.content.length === 1);
+  const entry = JSON.parse(read.content[0].text);
+  assert(entry.listedDependencies.includes('jawOpen') && entry.description.length > 20 && entry.fixtureGui.length);
+  const illustrated = await call('read_expression', { curve:'mouthLipsTogetherUL',visual:true });
+  const image = illustrated.content[1];
+  assert(image?.type === 'image' && image.mimeType === 'image/webp');
+  const bytes = Buffer.from(image.data,'base64');
+  assert(bytes.toString('ascii',8,12) === 'WEBP' && bytes.length < 60000);
+  assert((await call('read_expression',{curve:'__unknown__'})).isError);
+  await get('/.agent-reference/expressions-v1.json',404);
+  assert(!full.includes(entry.description) && !index.includes(entry.description));
+  assert(!(await (await get('/api/search?query=mouthLipsTogetherUL')).json()).length);
+  console.log('Protected staging MCP search, exact record, optional image, and public-surface isolation passed.');
+}
 assert(!(await rpc('tools/call', { name: 'list_versions', arguments: {} })).isError);
 const dna = versions.products['character-dna'];
 if (dna) {

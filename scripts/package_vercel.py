@@ -28,6 +28,10 @@ def package(root: Path, destination: Path) -> int:
     if bundle.exists():
         raise ValueError("Prebuilt bundle directory already exists")
     shutil.copytree(output, bundle / ".vercel/output")
+    site = root / ".docs-build/site.json"
+    if site.is_file() and json.loads(site.read_text())["channel"] == "staging":
+        (bundle / ".docs-build").mkdir()
+        shutil.copyfile(root / "scripts/expression-reference-pin.json", bundle / ".docs-build/expression-pin.json")
     for relative in sorted(dependencies):
         target = bundle / relative
         target.parent.mkdir(parents=True, exist_ok=True)
