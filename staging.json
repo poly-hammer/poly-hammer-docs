@@ -1,6 +1,6 @@
 {
   "channel": "staging",
-  "generation": 41,
+  "generation": 42,
   "hiddenPaths": [],
   "products": {
     "character-assembly": {
@@ -100,5 +100,5 @@
     }
   },
   "schemaVersion": 1,
-  "siteCommit": "84924d9a3fab7c33b74d05404a7339e238ed256c"
+  "siteCommit": "7c21ac8f3b777ff5843d87cc6868b371cd7b713d"
 }
