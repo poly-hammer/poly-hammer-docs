@@ -1,6 +1,6 @@
 {
   "channel": "staging",
-  "generation": 55,
+  "generation": 56,
   "hiddenPaths": [],
   "products": {
     "character-assembly": {
@@ -35,9 +35,9 @@
       "latest": "0.5.2",
       "next": {
         "archive": "poly-hammer/poly-hammer-docs-snapshots:833424252",
-        "commit": "dba67278a076f955b683b74301cd0272cc071beb",
+        "commit": "41ee2847f530aa0542b9bedaf0ebd141fdebde7d",
         "digest": "4e8955dc7cbf67d18f85c3dca4bf69733d3166bd6f009eed894b8e26c85de350",
-        "publishedAt": "2026-12-05T03:03:35.517862Z",
+        "publishedAt": "2026-12-05T03:48:39.303058Z",
         "revision": 1
       },
       "versions": {
