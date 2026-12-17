@@ -1,6 +1,6 @@
 {
   "channel": "staging",
-  "generation": 102,
+  "generation": 103,
   "hiddenPaths": [],
   "products": {
     "character-assembly": {
@@ -62,10 +62,10 @@
     "character-dna": {
       "latest": "0.15.1",
       "next": {
-        "archive": "poly-hammer/poly-hammer-docs-snapshots:825091675",
-        "commit": "1fcf0dcd2d5897c725b90f871bb912874a4a71d9",
-        "digest": "0deef3792d3849f10e88a06c9fa739f0c923e1e6240886961f4862f17cef627d",
-        "publishedAt": "2026-12-16T17:10:17.006393Z",
+        "archive": "poly-hammer/poly-hammer-docs-snapshots:893119265",
+        "commit": "fb17c406a9ecb65e5b372c2458310572d74f97e5",
+        "digest": "6861e91b469cdbfec8af0126f45b40ed2b25be8b6f6e748ae20ef4eef7574619",
+        "publishedAt": "2026-12-17T00:11:06.386221Z",
         "revision": 1
       },
       "versions": {
