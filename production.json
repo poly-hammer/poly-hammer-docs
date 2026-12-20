@@ -1,6 +1,6 @@
 {
   "channel": "production",
-  "generation": 5,
+  "generation": 6,
   "hiddenPaths": [
     "blender-addons/ph-motion",
     "cli"
@@ -28,7 +28,7 @@
       }
     },
     "character-control-rig": {
-      "latest": "0.5.2",
+      "latest": "0.6.38",
       "versions": {
         "0.5.2": {
           "archive": "poly-hammer/poly-hammer-docs-snapshots:775752337",
@@ -45,6 +45,15 @@
           "releaseId": 448841106,
           "revision": 1,
           "tag": "0.5.2"
+        },
+        "0.6.38": {
+          "archive": "poly-hammer/poly-hammer-docs-snapshots:908269479",
+          "commit": "9700fb917d6f0f9a4f3b7d852f66b7fe80d08916",
+          "digest": "6b991ffd05e218108cf1d5a8b255fd640b78c85a6e6a3ca346364ab80d0526c6",
+          "publishedAt": "2026-12-20T00:03:32Z",
+          "releaseId": 489562501,
+          "revision": 1,
+          "tag": "0.6.38"
         }
       }
     },
