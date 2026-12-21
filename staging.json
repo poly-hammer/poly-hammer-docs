@@ -1,15 +1,15 @@
 {
   "channel": "staging",
-  "generation": 112,
+  "generation": 113,
   "hiddenPaths": [],
   "products": {
     "character-assembly": {
       "latest": "0.4.3",
       "next": {
         "archive": "poly-hammer/poly-hammer-docs-snapshots:892614236",
-        "commit": "5d01e3e175a083ab7df9d323c82356c2aa487b23",
+        "commit": "899c738b00e8e26fc55785ebf93f27fb8ade8f19",
         "digest": "7237ec86208253188b4563db5ee47f9776597208588aa4a6309f7983154ec2fb",
-        "publishedAt": "2026-12-16T21:47:24.140793Z",
+        "publishedAt": "2026-12-21T00:43:34.159511Z",
         "revision": 1
       },
       "versions": {
@@ -32,7 +32,7 @@
       }
     },
     "character-control-rig": {
-      "latest": "0.5.2",
+      "latest": "0.6.38",
       "next": {
         "archive": "poly-hammer/poly-hammer-docs-snapshots:905918453",
         "commit": "9700fb917d6f0f9a4f3b7d852f66b7fe80d08916",
@@ -56,6 +56,15 @@
           "releaseId": 448841106,
           "revision": 1,
           "tag": "0.5.2"
+        },
+        "0.6.38": {
+          "archive": "poly-hammer/poly-hammer-docs-snapshots:908269479",
+          "commit": "9700fb917d6f0f9a4f3b7d852f66b7fe80d08916",
+          "digest": "6b991ffd05e218108cf1d5a8b255fd640b78c85a6e6a3ca346364ab80d0526c6",
+          "publishedAt": "2026-12-20T00:03:32Z",
+          "releaseId": 489562501,
+          "revision": 1,
+          "tag": "0.6.38"
         }
       }
     },
@@ -63,9 +72,9 @@
       "latest": "0.15.1",
       "next": {
         "archive": "poly-hammer/poly-hammer-docs-snapshots:893119265",
-        "commit": "52495005e68cd5693842ea6921e58b18135ed440",
+        "commit": "b96fd96a7c0cf7a21cf389827fc39f87929f5f08",
         "digest": "6861e91b469cdbfec8af0126f45b40ed2b25be8b6f6e748ae20ef4eef7574619",
-        "publishedAt": "2026-12-19T20:31:18.890639Z",
+        "publishedAt": "2026-12-21T00:42:38.864357Z",
         "revision": 1
       },
       "versions": {
